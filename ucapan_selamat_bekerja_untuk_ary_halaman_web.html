@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Bekerja, Ary!</title>
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0ea5a4;
+      --card: rgba(255,255,255,0.06);
+      --accent: #60a5fa;
+      --glass: rgba(255,255,255,0.06);
+      --text: #e6f0ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.08), transparent), linear-gradient(180deg,var(--bg1), #031827 80%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+    .container{
+      width:100%;
+      max-width:920px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .logo{
+      width:72px;height:72px;border-radius:14px;
+      display:grid;place-items:center;font-weight:700;font-size:22px;
+      background:linear-gradient(135deg,var(--accent), var(--bg2));
+      color:#03203b;
+      box-shadow: 0 6px 18px rgba(14,165,164,0.12);
+    }
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0 0 0;opacity:0.9}
+
+    .card{
+      margin-top:22px;
+      background:var(--card);
+      padding:24px;border-radius:14px;
+      display:flex;gap:20px;align-items:flex-start;
+    }
+    .avatar{
+      width:92px;height:92px;border-radius:12px;flex:0 0 92px;
+      display:grid;place-items:center;font-weight:700;font-size:24px;background:linear-gradient(180deg,#183a7a,#1f6feb);
+      box-shadow: 0 8px 20px rgba(31,111,235,0.18);
+    }
+    .msg{
+      flex:1;
+      line-height:1.6;
+    }
+    .quote{
+      margin-top:12px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      font-style:italic;
+    }
+    .meta{margin-top:14px;display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,#38bdf8,#7c3aed);border:none;color:white;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    footer{margin-top:18px;text-align:right;opacity:0.85;font-size:13px}
+
+    /* small screens */
+    @media (max-width:640px){
+      .card{flex-direction:column;align-items:center;text-align:center}
+      .avatar{width:84px;height:84px}
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">ARY</div>
+      <div>
+        <h1>Selamat Bekerja, Ary!</h1>
+        <p class="lead">Semoga hari ini penuh energi dan hasil yang membanggakan.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="avatar">A</div>
+      <div class="msg">
+        <strong>Halo Ary,</strong>
+        <p>Semoga setiap langkah yang kamu ambil hari ini membawa kemajuan. Bekerja bukan hanya tentang target yang tercapai, tetapi juga tentang proses yang membuatmu tumbuh—lebih sabar, lebih cakap, dan lebih percaya diri.</p>
+
+        <div class="quote">
+          "Kerja yang baik dimulai dari hati yang yakin; ketika kamu memberikan yang terbaik, hasil akan mengikuti."<br>
+          — Kata mutiara untuk menyemangati hari kerja kamu.
+        </div>
+
+        <div class="meta">
+          <button class="btn" id="copyBtn">Salin Ucapan</button>
+          <button class="btn ghost" id="downloadBtn">Download HTML</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Dengan semangat — Semoga harimu produktif dan penuh berkah ✨</footer>
+  </main>
+
+  <script>
+    const textToCopy = `Selamat Bekerja, Ary!\n\nHalo Ary,\nSemoga setiap langkah yang kamu ambil hari ini membawa kemajuan. Bekerja bukan hanya tentang target yang tercapai, tetapi juga tentang proses yang membuatmu tumbuh—lebih sabar, lebih cakap, dan lebih percaya diri.\n\n"Kerja yang baik dimulai dari hati yang yakin; ketika kamu memberikan yang terbaik, hasil akan mengikuti." \n\nSemoga harimu produktif dan penuh berkah.`;
+
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(textToCopy);
+        alert('Ucapan berhasil disalin ke clipboard!');
+      }catch(e){
+        alert('Gagal menyalin. Silakan salin manual.');
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'selamat-bekerja-ary.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
